@@ -1,51 +1,410 @@
 /* =====================================================================
    The Byte Café – Team stylesheet
    Team members (Driver / Navigator):
-     1. ______________________   2. ______________________
+1. ______________________   2. ______________________
    Write your CSS in the sections below. Keep the comments!
    Add a short comment above every rule explaining WHY you wrote it.
    ===================================================================== */
 
 /* ---------- PART 4: Custom properties (colours, radius) ---------- */
+/* Defines reusable brand colours, shadows, and border radius in one place */
 :root {
-  /* e.g. --brown: #6b3e26; */
+  --brown: #6b3e26;
+  --brown-dark: #2c1e16;
+  --cream: #fcf9f5;
+  --white: #ffffff;
+  --caramel: #d97724;
+  --caramel-dark: #b86016;
+  --teal: #1e6f5c;
+  --text: #2d2926;
+  --muted: #665e57;
+  --border: #e6dfd5;
+  --radius: 8px;
 }
 
 /* ---------- PART 5: Box model reset ---------- */
-
+/* Ensures padding and borders are included inside element widths/heights */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 /* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+/* Enables smooth scrolling when clicking navigation links */
+html {
+  scroll-behavior: smooth;
+}
 
+/* Sets the base font, warm cream background, readable line-height, and text colour */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Gives main section headings consistent sizing, spacing, and brand colour */
+h2 {
+  font-size: 1.75rem;
+  color: var(--brown-dark);
+  margin-bottom: 1.25rem;
+}
+
+/* Styles subheadings with slightly smaller text and spacing */
+h3 {
+  font-size: 1.2rem;
+  color: var(--brown);
+  margin: 1.25rem 0 0.75rem;
+}
+
+/* Styles inline links with the brand accent colour */
+a {
+  color: var(--caramel);
+}
 
 /* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+/* Aligns logo and nav horizontally and sticks the header to the top on scroll */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--brown-dark);
+  color: var(--white);
+  padding: 1rem 5%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
 
+/* Aligns the logo icon and café name side-by-side without an underline */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
 
 /* ---------- PART 6 & 7: Navigation list ---------- */
+/* Removes default list bullets and lays out navigation links in a horizontal row */
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
 
+/* Styles navigation links for contrast against the dark header */
+.nav-list a {
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Highlights navigation links on hover or keyboard focus */
+.nav-list a:hover,
+.nav-list a:focus {
+  color: var(--caramel);
+  text-decoration: underline;
+}
 
 /* ---------- Hero & buttons ---------- */
+/* Creates a full-width dark coffee banner with centred introductory text */
+.hero {
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown));
+  color: var(--white);
+  text-align: center;
+  padding: 4.5rem 1.5rem;
+}
 
+/* Scales the main hero title cleanly across mobile and desktop screens */
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+/* Constrains tagline width for readability and adds space before the button */
+.tagline {
+  max-width: 560px;
+  margin: 0 auto 1.75rem;
+  color: var(--border);
+  font-size: 1.1rem;
+}
+
+/* Styles reusable button elements with rounded corners and pointer cursor */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Applies the primary caramel background and white text to primary buttons */
+.btn-primary {
+  background-color: var(--caramel);
+  color: var(--white);
+}
+
+/* Darkens the primary button on hover/focus for clear interactive feedback */
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--caramel-dark);
+}
 
 /* ---------- Main sections ---------- */
+/* Centres page content and prevents lines of text from becoming too wide */
+main {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
 
+/* Adds vertical breathing room and a subtle divider between page sections */
+section {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Removes the bottom border from the final section before the footer */
+section:last-of-type {
+  border-bottom: none;
+}
 
 /* ---------- PART 8: Cards (grid) ---------- */
-
+/* Arranges special items in a responsive multi-column CSS grid */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
 
 /* ---------- PART 5 & 9: Card box model + badge ---------- */
+/* Styles each card box and sets position: relative so the badge can anchor to it */
+.card {
+  position: relative;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
 
+/* Sizes and centres the SVG illustration inside each card */
+.card img {
+  width: 80px;
+  height: 80px;
+  margin: 0.5rem auto 1rem;
+}
+
+/* Pushes the price to the bottom so cards align neatly in a row */
+.card p {
+  color: var(--muted);
+  flex-grow: 1;
+}
+
+/* Highlights the item price in bold teal text */
+.card .price {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  flex-grow: 0;
+}
+
+/* Positions the "New" pill badge in the top-right corner of the card */
+.badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: var(--teal);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
 
 /* ---------- PART 6: Menu table ---------- */
+/* Makes the menu table full-width with collapsed borders and rounded corners */
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
 
+/* Places the VAT note neatly below the right side of the table */
+.menu-table caption {
+  caption-side: bottom;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* Styles the table header row with dark coffee background and white text */
+.menu-table thead {
+  background-color: var(--brown-dark);
+  color: var(--white);
+}
+
+/* Adds comfortable cell padding and horizontal row borders */
+.menu-table th,
+.menu-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Adds zebra striping to even rows to make scanning across columns easier */
+.menu-table tbody tr:nth-child(even) {
+  background-color: #faf6f0;
+}
+
+/* Right-aligns the price column for clean numerical comparison */
+.menu-table th:last-child,
+.menu-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
 
 /* ---------- PART 6: Lists ---------- */
+/* Styles event and feature lists inside clean white cards with proper bullet indentation */
+.event-list,
+.feature-list {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem 1.25rem 2.75rem;
+}
 
+/* Adds spacing between individual list items */
+.event-list li,
+.feature-list li {
+  margin-bottom: 0.6rem;
+}
+
+/* Styles event tags (Free / Members) as small inline monospace pills */
+.tag {
+  display: inline-block;
+  background-color: #e6f4f1;
+  color: var(--teal);
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  margin-left: 0.4rem;
+}
 
 /* ---------- PART 8: Booking form (grid) ---------- */
+/* Uses CSS Grid to align labels beside inputs on wider screens */
+.booking-form {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1rem;
+  align-items: center;
+  max-width: 600px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
 
+/* Styles form labels in bold dark brown text */
+.booking-form label {
+  font-weight: 600;
+  color: var(--brown-dark);
+}
+
+/* Gives all text, email, date, number, and textarea inputs uniform styling */
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #cbbba8;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--cream);
+}
+
+/* Highlights active form inputs when clicked or tabbed into */
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: 2px solid var(--caramel);
+  background-color: var(--white);
+}
+
+/* Places the submit button in the second grid column aligned with the inputs */
+.booking-form button {
+  grid-column: 2;
+  justify-self: start;
+}
 
 /* ---------- Footer ---------- */
+/* Styles the footer to match the dark header with centred text */
+.site-footer {
+  background-color: var(--brown-dark);
+  color: var(--cream);
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
 
+/* Adds spacing and a softer colour to the opening hours line */
+.site-footer p + p {
+  margin-top: 0.4rem;
+  color: #b5a89b;
+}
 
 /* ---------- PART 10: Responsive design ---------- */
-/* @media (max-width: 640px) { ... } */
+@media (max-width: 640px) {
+  /* Stacks the logo and navigation vertically on small mobile screens */
+  .site-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Wraps navigation links if the screen is very narrow */
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  /* Stacks form labels above inputs in a single column on small screens */
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Resets the submit button to span the single mobile column */
+  .booking-form button {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  /* Reduces table cell padding so all 4 columns fit comfortably on mobile */
+  .menu-table th,
+  .menu-table td {
+    padding: 0.6rem 0.45rem;
+    font-size: 0.88rem;
+  }
+}
